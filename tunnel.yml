@@ -1,0 +1,24 @@
+# Cloudflare Tunnel Configuration
+# This file configures how traffic is routed through the tunnel
+# 
+# To set up:
+# 1. Install cloudflared: https://developers.cloudflare.com/cloudflare-one/connections/connect-apps/install-and-setup/
+# 2. Run: cloudflared tunnel login
+# 3. Run: cloudflared tunnel create my-tunnel
+# 4. Update the tunnel ID below
+# 5. Create DNS CNAME records pointing to your tunnel
+
+tunnel: YOUR_TUNNEL_ID_HERE
+credentials-file: /path/to/your/tunnel/credentials.json
+
+ingress:
+  # Example App
+  - hostname: example.yourdomain.com
+    service: http://localhost:8000
+  
+  # Add more apps here as needed:
+  # - hostname: app2.yourdomain.com
+  #   service: http://localhost:8001
+  
+  # Catch-all rule - return 404 for any unmatched requests
+  - service: http_status:404

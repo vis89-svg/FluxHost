@@ -1,0 +1,44 @@
+{
+  "name": "fluxhost",
+  "version": "1.0.0",
+  "description": "Personal laptop web hosting dashboard with Cloudflare Tunnel",
+  "main": "electron/main.js",
+  "homepage": "./",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "build-win": "electron-builder --win",
+    "build-mac": "electron-builder --mac",
+    "build-linux": "electron-builder --linux",
+    "install-cloudflared": "node scripts/install-cloudflared.js"
+  },
+  "dependencies": {
+    "electron-squirrel-startup": "^1.1.0",
+    "electron-is-dev": "^2.0.0"
+  },
+  "devDependencies": {
+    "electron": "^latest",
+    "electron-builder": "^latest"
+  },
+  "build": {
+    "appId": "com.fluxhost.app",
+    "productName": "FluxHost",
+    "files": [
+      "electron/**/*",
+      "manager/**/*",
+      "config/**/*",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

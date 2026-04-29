@@ -1,0 +1,13 @@
+{
+  "autoStart": false,
+  "autoRestart": true,
+  "tunnelConfigPath": "./tunnel.yml",
+  "apps": [
+    {
+      "name": "Example App",
+      "command": "node apps/example-app.js",
+      "port": 8000,
+      "cwd": "./"
+    }
+  ]
+}
